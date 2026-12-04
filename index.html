@@ -1,394 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Compress JPG Online Free - FileShrink</title>
-
-<meta
-    name="description"
-    content="Compress JPG and JPEG images online for free. Reduce JPG file size, choose image quality, or target a specific size like 100KB or 200KB. Your images stay in your browser."
-
-    <link
-        rel="canonical"
-        href="https://akalegend77-glitch.github.io/codespaces-blank/"
-    >
-
-    <link rel="stylesheet" href="./style.css?v=2">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css?v=11">
 </head>
-
 <body>
-
-<main class="container">
-
-    <div class="logo">FileShrink</div>
-
-    <p class="subtitle">
-        Compress your JPG images quickly and easily.
-        Your files stay in your browser.
-    </p>
-
-
-    <!-- Upload Area -->
-
-    <section class="upload-box" id="uploadBox">
-
-        <div class="upload-icon">📁</div>
-
-        <h1>Compress JPG Images Online</h1>
-
-        <p class="upload-description">
-            Drag & drop your images here or choose  files.
-        </p>
-
-        <div class="file-buttons">
-
-    <label for="singleFileInput" class="file-button">
-        Choose One Image
-    </label>
-
-    <label for="multipleFileInput" class="file-button">
-        Choose Multiple Images
-    </label>
-
-</div>
-
-<button
-    type="button"
-    id="chooseAnotherButton"
-    style="display: none;"
->
-    Choose Another Image
-</button>
-
-<input
-    type="file"
-    id="singleFileInput"
-    accept="image/jpeg"
->
-
-<input
-    type="file"
-    id="multipleFileInput"
-    accept="image/jpeg"
-    multiple
->
-
-        <p class="file-hint">
-            JPG files only
-        </p>
-
-        <p id="fileName"></p>
-
-
-        <!-- Preview -->
-
-        <div id="previewContainer">
-
-            <img
-                id="preview"
-                alt="Selected image preview"
-            >
-
-        </div>
-
-
+    <main class="container">
         
-      <!-- Controls -->
+        <!-- Header -->
+        <div class="logo">FileShrink</div>
+        <p class="subtitle">Compress your JPG images quickly and easily right in your browser.</p>
 
-<div id="controls">
+        <!-- Main Upload Box -->
+        <section class="upload-box" id="dropZone">
+            <div class="upload-icon">📁</div>
+            <h1>Compress JPG Images Online</h1>
+            <p class="upload-description">Drag & drop your JPG images here or choose from your device.</p>
+            
+            <div class="file-buttons">
+                <label for="singleFileInput" class="file-button">Choose Single Image</label>
+                <input type="file" id="singleFileInput" accept="image/jpeg,.jpg,.jpeg">
 
-    <label for="quality">
+                <label for="multipleFileInput" class="file-button secondary-btn">Choose Multiple Images</label>
+                <input type="file" id="multipleFileInput" accept="image/jpeg,.jpg,.jpeg" multiple>
 
-        Image Quality:
-
-        <strong id="qualityValue">
-            70%
-        </strong>
-
-    </label>
-
-    <input
-        type="range"
-        id="quality"
-        min="10"
-        max="95"
-        value="70"
-    >
-
-    <label for="targetSize">
-        Target Size:
-        <span>(optional)</span>
-    </label>
-
-    <div class="target-size-input">
-
-        <input
-            type="number"
-            id="targetSize"
-            min="1"
-            step="1"
-            placeholder="e.g. 200"
-        >
-
-        <span>KB</span>
-
-    </div>
-
-    <p class="target-size-hint">
-        Enter a target size to automatically adjust compression quality.
-    </p>
-
-    <button id="compressButton">
-        Compress Image
-    </button>
-
-</div>
-
-
-        <!-- Result -->
-
-        <div id="result">
-
-            <div class="success-message">
-                ✓ Compression complete
+                <button id="chooseAnotherButton" style="display: none;">Choose Another Image</button>
             </div>
 
-            <div class="stats">
-
-                <div class="stat">
-                    <span>Original</span>
-                    <strong id="originalSize">-</strong>
+            <!-- Image Preview & File Info Stacked Correctly -->
+            <div id="previewContainer">
+                <img id="preview" alt="Selected JPG image preview">
+                <div class="file-info-section">
+                    <p class="file-hint">Selected File</p>
+                    <p id="fileName"></p>
                 </div>
-
-                <div class="stat">
-                    <span>Compressed</span>
-                    <strong id="compressedSize">-</strong>
-                </div>
-
-                <div class="stat">
-                    <span>You saved</span>
-                    <strong id="savedPercent">-</strong>
-                </div>
-
             </div>
-    
+        </section>
 
-</div>
+        <!-- Compression Controls -->
+        <section id="controls">
+            <label for="quality">Image Quality: <span id="qualityValue">70</span>%</label>
+            <input type="range" id="quality" min="10" max="95" value="70">
+
+            <div class="target-size-input">
+                <input type="number" id="targetSize" placeholder="e.g. 200">
+                <span>KB</span>
+            </div>
+            <p class="target-size-hint">Enter a target size to automatically adjust compression quality.</p>
+
+            <button id="compressButton" disabled>Compress Image</button>
+        </section>
+
+<!-- Results Section -->
+        <section id="result">
+            <div class="success-message">Compression Complete!</div>
+
+            <!-- Single Image Savings Badge -->
+            <div class="comparison-saved" id="savedBadge" style="display: none;">Saved: -</div>
+
+            <!-- Batch Results Container (Scrollable when > 5 images) -->
+            <div id="batchResultContainer" class="batch-scroll-box" style="display: none;">
+                <div id="batchItemList" class="batch-item-list">
+                    <!-- Dynamically injected batch items go here -->
+                </div>
+            </div>
 
             <p id="status"></p>
 
-            <a
-                id="downloadButton"
-                href="#"
-                style="display: none;"
-            >
-                Download Compressed JPG
-            </a>
-            <div id="individualResults"></div>
-            <div id="downloadList"></div>
+            <!-- Action Buttons Stacked Properly -->
+            <div class="result-actions">
+                <a id="downloadButton" href="#" download class="file-button">Download Compressed JPG</a>
+                <button id="resetButton">Compress Another</button>
+            </div>
+        </section>
 
-            <button
-                id="resetButton"
-                style="display: none;"
-            >
-                Compress Another Image
-            </button>
+        <!-- About Section -->
+        <section class="about-file-shrink">
+            <h2>Free JPG Compressor Online</h2>
+            <p>
+                FileShrink is a free online JPG compressor that helps you reduce JPG and JPEG file sizes 
+                while keeping your images looking sharp. Choose your preferred quality or target a specific file size.
+            </p>
+            <p>
+                Processing happens entirely in your browser, meaning your images are never uploaded to any server.
+            </p>
+        </section>
 
-        </div>
+        <!-- How It Works Section (Boxed Steps) -->
+        <section class="how-it-works">
+            <h2>How FileShrink Works</h2>
 
-    </section>
+            <div class="steps">
+                <div class="step step-1">
+                    <div class="step-number">1</div>
+                    <h3>Choose</h3>
+                    <p>Select one JPG image or multiple JPG images from your device.</p>
+                </div>
 
-<!-- About FileShrink -->
+                <div class="step step-2">
+                    <div class="step-number">2</div>
+                    <h3>Customize</h3>
+                    <p>Choose your image quality or enter a target size such as 100 KB or 200 KB.</p>
+                </div>
 
-<section class="about-file-shrink">
+                <div class="step step-3">
+                    <div class="step-number">3</div>
+                    <h3>Compress &amp; Download</h3>
+                    <p>Compress images in your browser and download them individually or as a ZIP.</p>
+                </div>
+            </div>
+        </section>
 
-    <h2>Free JPG Compressor Online</h2>
-
-    <p>
-        FileShrink is a free online JPG compressor that helps you
-        reduce JPG and JPEG file sizes while keeping your images
-        looking good. Choose your preferred image quality or enter
-        a target size such as 100 KB or 200 KB.
-    </p>
-
-    <p>
-        You can compress one image or multiple JPG images at once.
-        FileShrink processes your images directly in your browser,
-        so your files do not need to be uploaded to a server for
-        compression.
-    </p>
-
-</section>
-    
-<!-- How it works -->
-
-<section class="how-it-works">
-
-    <h2>How FileShrink Works</h2>
-
-    <div class="steps">
-
-        <div class="step">
-
-            <div class="step-number">
-                1
+        <!-- FAQ Section -->
+        <section class="faq">
+            <h2>Frequently Asked Questions</h2>
+            
+            <div class="faq-item">
+                <h3>Is FileShrink free to use?</h3>
+                <p>Yes. FileShrink is free to use for compressing JPG and JPEG images with no account required.</p>
             </div>
 
-            <h3>Choose</h3>
-
-            <p>
-                Select one JPG image or multiple JPG images
-                from your device.
-            </p>
-
-        </div>
-
-
-        <div class="step">
-
-            <div class="step-number">
-                2
+            <div class="faq-item">
+                <h3>Are my images uploaded to a server?</h3>
+                <p>No. FileShrink processes your images directly in your browser for complete privacy.</p>
             </div>
 
-            <h3>Customize</h3>
-
-            <p>
-                Choose your image quality, or enter a target
-                size such as 100 KB or 200 KB.
-            </p>
-
-        </div>
-
-
-        <div class="step">
-
-            <div class="step-number">
-                3
+            <div class="faq-item">
+                <h3>Can I compress a JPG to a specific size?</h3>
+                <p>Yes. Enter a target size in KB and FileShrink will automatically tune the compression to match.</p>
             </div>
 
-            <h3>Compress & Download</h3>
+            <div class="faq-item">
+                <h3>Can I compress multiple JPG images?</h3>
+                <p>Yes. Select multiple JPG images, compress them in a batch, and download them easily.</p>
+            </div>
+        </section>
 
-            <p>
-                FileShrink compresses your images in your
-                browser. Download them individually or as a ZIP.
-            </p>
+        <!-- Footer Privacy Note -->
+        <footer class="privacy">
+            <p>🔒 Your image stays on your device. It is never uploaded to a server.</p>
+            <p class="privacy-link"><a href="privacy.html">Privacy Policy</a></p>
+        </footer>
 
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- FAQ -->
-
-<section class="faq">
-
-    <h2>Frequently Asked Questions</h2>
-
-    <div class="faq-item">
-
-        <h3>Is FileShrink free to use?</h3>
-
-        <p>
-            Yes. FileShrink is free to use for compressing JPG
-            and JPEG images. There is no account or login required.
-        </p>
-
-    </div>
-
-
-    <div class="faq-item">
-
-        <h3>Are my images uploaded to a server?</h3>
-
-        <p>
-            No. FileShrink processes your images directly in your
-            browser. Your images do not need to be uploaded to a
-            FileShrink server for compression.
-        </p>
-
-    </div>
-
-
-    <div class="faq-item">
-
-        <h3>Can I compress a JPG to a specific size?</h3>
-
-        <p>
-            Yes. You can enter a target size such as 100 KB or
-            200 KB, and FileShrink will automatically adjust the
-            compression quality to get as close to that target as
-            possible while staying within the target size.
-        </p>
-
-    </div>
-
-
-    <div class="faq-item">
-
-        <h3>Can I compress multiple JPG images?</h3>
-
-        <p>
-            Yes. You can select multiple JPG images and compress
-            them in one batch. You can then download the images
-            individually or download them together as a ZIP file.
-        </p>
-
-    </div>
-
-
-    <div class="faq-item">
-
-        <h3>Can I use FileShrink on my phone?</h3>
-
-        <p>
-            Yes. FileShrink works in modern web browsers on phones,
-            tablets, and computers.
-        </p>
-
-    </div>
-
-
-    <div class="faq-item">
-
-        <h3>What happens if my image is already smaller than the target size?</h3>
-
-        <p>
-            FileShrink keeps the original image unchanged when it
-            is already smaller than the target size.
-        </p>
-
-    </div>
-
-</section>
-
-
-<p class="privacy">
-
-
-
-
-
-    <p class="privacy">
-        🔒 Your image stays on your device. It is not uploaded to a server.
-    </p>
-
-    <p class="privacy-link">
-        <a href="privacy.html">
-            Privacy Policy
-        </a>
-    </p>
-
-</main>
-
-
-<script src="./script.js?v=2"></script>
-
+    </main>
+    <script src="./script.js"></script>
 </body>
-
 </html>
